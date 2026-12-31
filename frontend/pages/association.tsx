@@ -66,7 +66,9 @@ function Artwork() {
   );
 }
 
-function Account({ profile }: { profile: Profile }) {
+type Session = Profile | { signed_in: false };
+
+function Account({ profile }: { profile: Session }) {
   if (!profile.signed_in)
     return (
       <>
@@ -109,7 +111,7 @@ function Account({ profile }: { profile: Profile }) {
 }
 
 export default function Association() {
-  const [profile, setProfile] = useState<Profile | "error" | null>(null);
+  const [profile, setProfile] = useState<Session | "error" | null>(null);
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/method/my_custom_app.api.get_profile", {
@@ -117,6 +119,10 @@ export default function Association() {
       signal: controller.signal,
     })
       .then(async (response) => {
+        if (response.status === 401 || response.status === 403) {
+          setProfile({ signed_in: false });
+          return;
+        }
         if (!response.ok) throw Error();
         const { message } = await response.json();
         if (typeof message?.signed_in !== "boolean") throw Error();
