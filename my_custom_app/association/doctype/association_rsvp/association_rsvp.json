@@ -1,0 +1,44 @@
+{
+ "doctype": "DocType",
+ "name": "Association RSVP",
+ "module": "association",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "track_changes": 1,
+ "fields": [
+  {
+   "fieldname": "event",
+   "label": "Event",
+   "fieldtype": "Link",
+   "options": "Association Event",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account",
+   "label": "Account",
+   "fieldtype": "Link",
+   "options": "User",
+   "reqd": 1
+  },
+  {
+   "fieldname": "rsvp_key",
+   "label": "Rsvp Key",
+   "fieldtype": "Data",
+   "reqd": 1,
+   "unique": 1
+  }
+ ],
+ "field_order": [
+  "event",
+  "account",
+  "rsvp_key"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

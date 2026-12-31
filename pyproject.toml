@@ -3,7 +3,7 @@ name = "my_custom_app"
 authors = [
     { name = "acube", email = "acube3ekm@gmail.com"}
 ]
-description = "my first app"
+description = "Employee association portal"
 requires-python = ">=3.14"
 readme = "README.md"
 dynamic = ["version"]

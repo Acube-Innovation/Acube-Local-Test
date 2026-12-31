@@ -1,0 +1,41 @@
+{
+ "doctype": "DocType",
+ "name": "Association Committee",
+ "module": "association",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "track_changes": 1,
+ "title_field": "title",
+ "fields": [
+  {
+   "fieldname": "title",
+   "label": "Title",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Small Text"
+  },
+  {
+   "fieldname": "lead",
+   "label": "Lead",
+   "fieldtype": "Link",
+   "options": "Association Member"
+  }
+ ],
+ "field_order": [
+  "title",
+  "description",
+  "lead"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

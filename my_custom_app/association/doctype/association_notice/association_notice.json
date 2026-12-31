@@ -1,0 +1,47 @@
+{
+ "doctype": "DocType",
+ "name": "Association Notice",
+ "module": "association",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "track_changes": 1,
+ "title_field": "title",
+ "fields": [
+  {
+   "fieldname": "title",
+   "label": "Title",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "pinned",
+   "label": "Pinned",
+   "fieldtype": "Check"
+  },
+  {
+   "fieldname": "archived",
+   "label": "Archived",
+   "fieldtype": "Check"
+  }
+ ],
+ "field_order": [
+  "title",
+  "description",
+  "pinned",
+  "archived"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

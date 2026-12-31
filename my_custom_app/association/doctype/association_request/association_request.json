@@ -1,0 +1,57 @@
+{
+ "doctype": "DocType",
+ "name": "Association Request",
+ "module": "association",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "track_changes": 1,
+ "title_field": "title",
+ "fields": [
+  {
+   "fieldname": "title",
+   "label": "Title",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "label": "Description",
+   "fieldtype": "Small Text",
+   "reqd": 1
+  },
+  {
+   "fieldname": "category",
+   "label": "Category",
+   "fieldtype": "Select",
+   "options": "Suggestion\nRequest",
+   "reqd": 1
+  },
+  {
+   "fieldname": "state",
+   "label": "State",
+   "fieldtype": "Select",
+   "options": "Open\nIn review\nResolved",
+   "reqd": 1
+  },
+  {
+   "fieldname": "response",
+   "label": "Response",
+   "fieldtype": "Small Text"
+  }
+ ],
+ "field_order": [
+  "title",
+  "description",
+  "category",
+  "state",
+  "response"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}
