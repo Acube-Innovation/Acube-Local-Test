@@ -1,14 +1,14 @@
 app_name = "my_custom_app"
 app_title = "association"
 app_publisher = "acube"
-app_description = "my first app"
+app_description = "Employee association portal"
 app_email = "acube3ekm@gmail.com"
 app_license = "mit"
 
 # Apps
 # ------------------
 
-# required_apps = []
+required_apps = ["frappe/erpnext", "frappe/hrms"]
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -278,12 +278,4 @@ app_license = "mit"
 # ------------
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
-fixtures = [
-    {
-        "dt": "Custom Field",
-        "filters": [
-            ["dt", "=", "Association Employee"]
-        ]
-    }
-]
-
+fixtures = [{"dt": "Custom Field", "filters": [["dt", "=", "Association Employee"]]}]

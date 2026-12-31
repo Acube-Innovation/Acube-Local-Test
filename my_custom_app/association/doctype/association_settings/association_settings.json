@@ -1,0 +1,33 @@
+{
+ "doctype": "DocType",
+ "name": "Association Settings",
+ "module": "association",
+ "engine": "InnoDB",
+ "issingle": 1,
+ "title_field": "association_name",
+ "fields": [
+  {
+   "fieldname": "association_name",
+   "label": "Association Name",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "currency",
+   "label": "Currency",
+   "fieldtype": "Link",
+   "options": "Currency"
+  }
+ ],
+ "field_order": [
+  "association_name",
+  "currency"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}

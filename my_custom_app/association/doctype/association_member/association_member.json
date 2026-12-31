@@ -1,0 +1,56 @@
+{
+ "doctype": "DocType",
+ "name": "Association Member",
+ "module": "association",
+ "engine": "InnoDB",
+ "autoname": "hash",
+ "track_changes": 1,
+ "title_field": "full_name",
+ "fields": [
+  {
+   "fieldname": "full_name",
+   "label": "Full Name",
+   "fieldtype": "Data",
+   "reqd": 1
+  },
+  {
+   "fieldname": "account",
+   "label": "Account",
+   "fieldtype": "Link",
+   "options": "User",
+   "unique": 1
+  },
+  {
+   "fieldname": "committee",
+   "label": "Committee",
+   "fieldtype": "Link",
+   "options": "Association Committee"
+  },
+  {
+   "fieldname": "position",
+   "label": "Position",
+   "fieldtype": "Data"
+  },
+  {
+   "fieldname": "active",
+   "label": "Active",
+   "fieldtype": "Check",
+   "default": "1"
+  }
+ ],
+ "field_order": [
+  "full_name",
+  "account",
+  "committee",
+  "position",
+  "active"
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC"
+}
